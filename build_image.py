@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Render the 3 December 2026 news-image entry (Economist-style cover).
 
-Fresh build for news-image-20261203. All stories verified as events of
-Wednesday 3 December 2026 (any time zone) from Reuters / BBC / wire reports.
-Lead: Russian drone strikes on Kyiv damage the German embassy.
+Refreshed build for news-image-20261203 (full UTC day). All stories verified
+as events of Wednesday 3 December 2026 (any time zone) from Reuters / BBC /
+wire reports. Lead: Russian drone strikes on Kyiv damage the German embassy
+(final toll 21+, Berlin summons Moscow's envoy). New: Bitcoin crashes to a
+two-year low (close $53,500, -9%; low $50,900) as an NSA post-quantum warning
+spooks markets, $2bn+ liquidated, even as US spot ETFs took in $190.2M on
+Dec 2, the first inflow after 10 straight outflow sessions (Farside).
 """
 import textwrap
 from PIL import Image, ImageDraw, ImageFont
@@ -170,9 +174,22 @@ def icon(draw, x, y, kind):
                      outline=INK, width=2)
         draw.polygon([(x + 36, y + 28), (x + 44, y + 34), (x + 41, y + 43),
                       (x + 31, y + 43), (x + 28, y + 34)], fill=INK)
+    elif kind == "chart":  # Bitcoin crash: falling line, red arrow
+        draw.line([(x + 14, y + 54), (x + 58, y + 54)], fill=INK, width=2)
+        draw.line([(x + 14, y + 54), (x + 14, y + 16)], fill=INK, width=2)
+        draw.line([(x + 18, y + 22), (x + 30, y + 30), (x + 42, y + 26),
+                   (x + 54, y + 44)], fill=c, width=3)
+        draw.polygon([(x + 54, y + 44), (x + 46, y + 42), (x + 52, y + 52)],
+                     fill=c)
+        draw.ellipse([x + 16, y + 20, x + 20, y + 24], fill=c)
+        draw.ellipse([x + 28, y + 28, x + 32, y + 32], fill=c)
+        draw.ellipse([x + 40, y + 24, x + 44, y + 28], fill=c)
 
 
 STORIES = [
+    ("chart", "BITCOIN CRASHES TO 2-YEAR LOW",
+     "NSA quantum warning; \u22129% to $53,500, $2bn liquidated, "
+     "ETFs +$190M"),
     ("train", "KIM IN BEIJING",
      "First state visit to China in 15 years"),
     ("parliament", "INDIA VOTES 850 SEATS",
@@ -191,12 +208,10 @@ STORIES = [
      "Pentagon confirms orbital weapons test"),
     ("book", "WORD OF THE YEAR",
      "\u2018Slopaganda\u2019 \u2014 Oxford\u2019s 2026 pick"),
-    ("ball", "CHELSEA'S LATE SHOW",
-     "Two stoppage-time goals sink Palace 2\u20131"),
 ]
 
 TICKER = ("ALSO TODAY:  EU boards Russian shadow-fleet ship   \u2022   "
-          "India\u2013NZ Test drawn   \u2022   Brent crude tops $96")
+          "Chelsea 2\u20131 Palace   \u2022   Brent crude tops $96")
 
 
 def main():
@@ -229,8 +244,8 @@ def main():
                                   f_lead2, tw)):
         d.text((tx, ly + 128 + i * 34), line, font=f_lead2, fill=INK)
     for i, line in enumerate(wrap(
-            d, "Russian drones kill 19+ across Ukraine \u2014 second allied "
-               "mission hit in two days", f_lead3, tw)):
+            d, "Russian drones kill 21+ across Ukraine \u2014 Berlin "
+               "summons Moscow's envoy", f_lead3, tw)):
         d.text((tx, ly + 206 + i * 28), line, font=f_lead3, fill=GREY)
 
     # Story grid: 2 cols x 5 rows
